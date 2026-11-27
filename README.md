@@ -187,32 +187,7 @@ KernelSU/Magisk 用户：把下面内容存成 `/data/adb/service.d/wb2api.sh` �
 无 root 管理器时，Android 不适合长期驻留后台进程，建议用 Termux 的
 `termux-services` 或 `nohup` 手动启动。
 
----
 
-### 关闭服务为什么曾经失败
-
-这是部署时踩到的真实问题，源码里已修，值得说明：
-
-**根因**：进程用 `./wb2api` 启动，`/proc/<pid>/cmdline` 里只有相对路径。
-用 `pkill -f /data/adb/wb2api/wb2api` 这种绝对路径模式**永远匹配不到** —
-脚本报「未在运行」，而进程仍然活着并占着 7863 端口。
-
-**修法**（见 `deploy/wb2api-ctl.sh`）：
-
-1. 用 `pidof wb2api` 按**进程名**定位，不依赖路径
-2. `SIGTERM` → 轮询等待 10 秒 → 仍未退出则 `SIGKILL`
-3. 启动二进制用**绝对路径**，避免 `cd` 之后相对路径基准变化
-4. 状态判定只看「进程在不在」+「`/healthz` 通不通」，
-   不解析 `netstat`/`ss` 输出（本机 toybox 的 `ss` 输出格式与预期不一致，易误判）
-
----
-
-### 已验证环境
-
-- 设备：aarch64 / arm64-v8a / Android 17
-- Go：1.27.4 交叉编译（源码声明 1.26.10）
-- 实测通过：时区为 `Asia/Hong_Kong` (UTC+8)、DNS 解析正常、面板 200、
-  启停双向验证、8 轮 start/stop 压测无误报
 
 ---
 
