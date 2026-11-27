@@ -59,7 +59,8 @@ WorkBuddy2API 是一个自托管的 **OpenAI 兼容反向代理网关**，将腾
 ## 📱 Android 原生适配（本仓库重点）
 
 [workbuddy2api-panel](https://github.com/misakano7545/workbuddy2api-panel) 的 Android 适配版源码。
-**不需要 KernelSU 模块**，编译出 arm64 二进制后放到设备上直接跑。
+默认以独立二进制方式运行、**不依赖 KernelSU**；另外提供**可直接刷入的 KernelSU 模块版**，
+见文末 [KernelSU 模块版](#kernelsu-模块版)。
 
 ---
 
@@ -186,6 +187,22 @@ KernelSU/Magisk 用户：把下面内容存成 `/data/adb/service.d/wb2api.sh` �
 
 无 root 管理器时，Android 不适合长期驻留后台进程，建议用 Termux 的
 `termux-services` 或 `nohup` 手动启动。
+
+### KernelSU 模块版
+
+不想自己编译、也不想手写开机脚本，可以直接刷模块版，**不需要本仓源码**：
+
+- **下载**：[Releases](../../releases) 页的 `wb2api-module.zip`
+- **安装**：KernelSU 管理器里刷入，或 `ksud module install wb2api-module.zip`
+- **热安装生效**，装完不用重启设备
+- **模块描述实时显示** `[已运行]` / `[未运行]`，并附带健康状态与账号数
+- **启停**：点模块「执行」按钮后，音量上键启动服务、音量下键关闭服务
+- **WebUI**：点模块图标直接跳转到面板 `127.0.0.1:7863/panel/`
+- **数据不丢**：固定放在 `/data/adb/wb2api`，升级模块不影响账号与配置
+
+模块版与本仓源码共用同一份 arm64 二进制和同一套 Android 适配补丁（时区 / DNS），
+区别只是外面套了一层 KernelSU 模块壳：开机自启、音量键启停、状态标签与 WebUI 入口。
+它**不进本仓源码树**，以预编译包形式随 Release 发布。
 
 
 
