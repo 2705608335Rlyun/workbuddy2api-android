@@ -1,0 +1,18 @@
+# 编译产物（用 ./build-android.sh 重新生成）
+/dist/
+
+# 运行时数据与凭证，绝不能提交
+/config.json
+/auths/
+/data/
+/logs/
+*.bak
+
+# Go
+*.test
+*.out
+
+# 编辑器 / 系统
+.idea/
+.vscode/
+.DS_Store
